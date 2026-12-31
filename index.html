@@ -1,0 +1,378 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Happy New Year 2027 | Ayush Kumar Routray</title>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@700;900&family=Mukta:wght@300;500;700&family=Noto+Sans+Oriya:wght@600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#05030f;--pur:#3b1670;--blue:#0a1c55;--gold:#f6c453;--saf:#ff8c1a;--w:#fff8ea}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;scroll-padding-top:70px}
+body{background:linear-gradient(180deg,var(--bg),var(--blue) 30%,var(--bg) 55%,var(--pur) 80%,var(--bg));color:var(--w);font:300 17px/1.65 Mukta,sans-serif;overflow-x:hidden}
+canvas{position:fixed;inset:0;pointer-events:none;z-index:20}
+h1,h2,h3{font-family:'Cinzel Decorative',serif;line-height:1.25}
+h2{font-size:clamp(1.6rem,4vw,2.6rem);color:var(--gold);margin-bottom:28px}
+section{padding:80px 6vw;text-align:center;max-width:1200px;margin:auto}
+nav{position:fixed;top:0;width:100%;z-index:30;display:flex;justify-content:space-between;align-items:center;padding:12px 5vw;background:#05030fb0;backdrop-filter:blur(10px)}
+nav b{color:var(--gold);font-family:'Cinzel Decorative'}
+nav a{color:var(--w);text-decoration:none;margin-left:20px;border-bottom:2px solid transparent}
+nav a.on{color:var(--gold);border-color:var(--gold)}
+#burger{display:none}
+button,.btn{font:500 1rem Mukta;border:1px solid var(--gold);background:transparent;color:var(--w);padding:11px 24px;border-radius:40px;cursor:pointer;margin:6px;text-decoration:none;display:inline-block}
+button:hover,.btn:hover{box-shadow:0 0 22px #f6c45380}
+.gold{background:linear-gradient(90deg,var(--saf),var(--gold));color:#1b0b00}
+:focus-visible{outline:3px solid #fff;outline-offset:3px}
+#home{min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;position:relative;isolation:isolate}
+#home:before{content:"";position:absolute;width:130vmax;height:130vmax;border-radius:50%;background:repeating-conic-gradient(#f6c45314 0 5deg,transparent 5deg 15deg);mask:radial-gradient(#000,transparent 65%);-webkit-mask:radial-gradient(#000,transparent 65%);animation:spin 90s linear infinite;z-index:-1}
+@keyframes spin{to{transform:rotate(360deg)}}
+@keyframes rise{from{opacity:0;transform:translateY(40px) scale(.9)}}
+#home>*{animation:rise 1.2s both}
+h1{font-size:clamp(1.8rem,6vw,4rem)}
+.year{font:900 clamp(5rem,24vw,15rem)/1.1 'Cinzel Decorative';background:linear-gradient(#fff4c2,var(--gold) 45%,#9a6308 55%,#ffe08a);-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 3px 0 #7a4b00) drop-shadow(0 7px 0 #3d2500) drop-shadow(0 0 30px #f6c45390)}
+.glass{background:#ffffff0d;border:1px solid #f6c45355;border-radius:20px;padding:24px;backdrop-filter:blur(8px)}
+.grid{display:grid;gap:22px;grid-template-columns:repeat(auto-fit,minmax(230px,1fr))}
+#clock{grid-template-columns:repeat(4,1fr);gap:10px}
+#clock b{display:block;font-size:clamp(1.8rem,7vw,4rem);color:var(--gold);font-variant-numeric:tabular-nums}
+#clock div{padding:18px 4px}
+.two{grid-template-columns:repeat(auto-fit,minmax(280px,1fr))}
+.deity{border-radius:200px 200px 20px 20px;box-shadow:0 0 45px #ff8c1a40;position:relative;overflow:hidden}
+.deity svg,.deity img{width:100%;max-height:340px;object-fit:contain}
+.or{font:600 1.9rem 'Noto Sans Oriya';color:var(--gold);margin:8px}
+.petal{position:absolute;top:-20px;animation:fall 9s linear infinite;pointer-events:none}
+@keyframes fall{to{top:105%;transform:rotate(400deg)}}
+input,textarea{width:min(480px,100%);padding:13px 18px;border-radius:30px;border:1px solid var(--gold);background:#0008;color:var(--w);font:inherit;margin:6px}
+.card{transition:transform .3s,box-shadow .3s}
+.card:hover{transform:translateY(-6px);box-shadow:0 0 30px #f6c45360}
+.card i{font-style:normal;font-size:2.4rem}
+.letter{max-width:680px;margin:auto;font-size:1.15rem;color:#ffe9b0;text-shadow:0 0 12px #f6c45355}
+.letter p{margin-bottom:14px}
+.reveal{opacity:0;transform:translateY(30px);transition:1s}
+.reveal.in{opacity:1;transform:none}
+.star{position:fixed;top:10%;left:-10%;font-size:3rem;z-index:25;animation:shoot 1.8s ease-in forwards}
+@keyframes shoot{to{left:110%;top:55%}}
+#gift{font-size:0;width:170px;height:190px;margin:20px auto;position:relative;perspective:600px}
+#gift span{position:absolute;bottom:0;left:10px;width:150px;height:115px;background:linear-gradient(90deg,#5b21a6 42%,var(--gold) 42% 58%,#43147f 58%);border-radius:8px;box-shadow:14px 10px 25px #0009}
+#gift span+span{bottom:115px;left:0;width:170px;height:35px;transition:1s;transform-origin:left}
+#gift.open span+span{transform:translateY(-45px) rotate(-35deg)}
+.gal{padding:0;border-radius:16px;overflow:hidden;aspect-ratio:4/3;margin:0;background:#0b0828}
+.gal svg,.gal img{width:100%;height:100%;transition:.5s;display:block}
+.gal:hover>*{transform:scale(1.12)}
+dialog{margin:auto;width:min(92vw,800px);background:var(--bg);border:1px solid var(--gold);border-radius:16px;padding:12px;text-align:center;color:var(--w)}
+dialog::backdrop{background:#000d}
+dialog svg,dialog img{width:100%;max-height:70vh}
+footer{text-align:center;padding:60px 20px;border-top:1px solid #f6c45355}
+@media(max-width:760px){
+#burger{display:block}
+#menu{display:none;position:absolute;top:100%;left:0;right:0;background:var(--bg);padding:12px}
+#menu.open{display:grid}
+#menu a{margin:8px}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}.petal{display:none}}
+#intro{position:fixed;inset:0;background:#000;z-index:50}
+#intro button{position:absolute;right:20px;bottom:20px;z-index:51}
+#intro h2{position:absolute;top:68%;width:100%;text-align:center;opacity:0;transition:1s;letter-spacing:.2em}
+.ch{display:inline-block;animation:rise .7s both}
+#home>.year{animation:rise 1.2s both,shine 4s linear infinite}
+@keyframes shine{50%{filter:brightness(1.5) drop-shadow(0 7px 0 #3d2500) drop-shadow(0 0 45px #f6c453)}}
+.glass{background-image:radial-gradient(circle at var(--mx,50%) var(--my,0),#ffffff24,transparent 60%)}
+.wishbox{max-width:620px;margin:auto;border:2px solid #f6c453;box-shadow:0 0 45px #f6c45370;position:relative}
+.wishbox select{width:min(480px,100%);padding:12px;border-radius:30px;background:#14062e;color:#fff;border:1px solid #f6c453;font:inherit;margin:6px}
+.wa{background:#128c4a;font-weight:700}
+#err{color:#ffb4a8}
+#eq span{display:inline-block;width:4px;height:6px;margin:1px;background:#f6c453}
+#eq.on span{animation:eq .6s ease-in-out infinite alternate}
+@keyframes eq{to{height:26px}}
+#flash{position:fixed;inset:0;pointer-events:none;z-index:19;opacity:0;background:radial-gradient(#fff4c2aa,transparent 60%)}
+</style>
+</head>
+<body>
+<div id="intro"><canvas id="ic"></canvas><h2>HAPPY NEW YEAR</h2><button id="skip">Skip Intro</button></div><div id="flash"></div>
+<canvas id="fx" aria-hidden="true"></canvas>
+<nav aria-label="Main">
+<b>2027</b>
+<button id="burger" aria-label="Menu" aria-expanded="false">☰</button>
+<div id="menu"><a href="#home">Home</a><a href="#countdown">Countdown</a><a href="#divine">Divine Blessings</a><a href="#wishes">Wishes</a><a href="#wishayush">Wish Ayush</a><a href="#gallery">Gallery</a><a href="#surprise">Surprise</a></div>
+</nav>
+
+<section id="home">
+<h1>HAPPY NEW YEAR</h1>
+<div class="year">2027</div>
+<p>A New Beginning. A New Journey. A New Dream.</p>
+<div><button class="gold" data-act="party">ENTER THE CELEBRATION</button><a class="btn" href="#countdown">EXPLORE THE MAGIC</a></div>
+<div><button data-act="party">Start Celebration</button><button data-act="boom">Launch Fireworks</button><button id="toggle" aria-pressed="true">Fireworks: On</button><label>Intensity <input id="power" type="range" min=".5" max="2" step=".25" value="1" style="width:110px"></label></div>
+<div><button id="play"><span id="note">🎵</span> Play music</button>
+<span id="eq" aria-hidden="true"><span style="animation-delay:-0.00s"></span><span style="animation-delay:-0.13s"></span><span style="animation-delay:-0.26s"></span><span style="animation-delay:-0.39s"></span><span style="animation-delay:-0.52s"></span><span style="animation-delay:-0.65s"></span><span style="animation-delay:-0.78s"></span><span style="animation-delay:-0.91s"></span><span style="animation-delay:-1.04s"></span></span> <label>Volume <input id="vol" type="range" min="0" max="1" step=".05" value=".4" style="width:120px"></label>
+<label class="btn">Use my song<input id="song" type="file" accept="audio/*" style="width:190px;border:0"></label></div>
+<p>May the Divine Grace of Maa Kali and Mahaprabhu Jagannath Guide Every Step of Your Journey in 2027.</p>
+</section>
+
+<section id="countdown" class="reveal">
+<h2 id="ctitle">Countdown to 2027 (IST)</h2>
+<div id="clock" class="grid"></div>
+<p id="arrived" role="status"></p>
+</section>
+
+<section id="divine" class="reveal">
+<h2>Divine Blessings</h2>
+<div class="grid two">
+<article class="glass deity" style="background:linear-gradient(#12328a,#070b2e)">
+<div id="jag"></div>
+<h3>Lord Jagannath – Mahaprabhu</h3>
+<p class="or" lang="or">ଜୟ ଜଗନ୍ନାଥ 🙏</p>
+<p>May Mahaprabhu Jagannath guide our journey and bless everyone with peace, happiness, prosperity and success.</p>
+</article>
+<article class="glass deity" style="background:linear-gradient(#05020a,#32105e)">
+<div id="kali"></div>
+<h3>Maa Kali</h3>
+<p class="or" lang="or">ଜୟ ମା କାଳୀ 🙏</p>
+<p>May Maa Kali give us strength, courage and protection and remove every obstacle from our lives.</p>
+</article>
+</div>
+<p class="glass" style="margin-top:24px">With the Divine Blessings of Maa Kali and Mahaprabhu Jagannath, May 2027 Bring Happiness, Peace, Prosperity and Success to Everyone.</p>
+</section>
+
+<section class="reveal">
+<h2>Your Greeting</h2>
+<input id="name" placeholder="Enter Your Name" aria-label="Enter your name" maxlength="50">
+<button class="gold" id="gen">Generate My Greeting</button>
+<div id="gbox" hidden>
+<p class="glass" id="greet" aria-live="polite"></p>
+<button id="copy">Copy Greeting</button><a class="btn" id="wa" target="_blank" rel="noopener">Share on WhatsApp</a>
+</div>
+</section>
+
+<section class="reveal">
+<h2>A Message From My Heart</h2>
+<div class="glass letter"><p>Dear Friends,</p><p>As we welcome 2027, I wish everyone happiness, peace, good health, success and beautiful memories.</p><p>May Maa Kali give us strength and courage, and may Mahaprabhu Jagannath guide us towards a brighter future.</p><p>May this year bring new opportunities, new achievements and endless reasons to smile.</p><p>Let's welcome 2027 with positivity, love and hope.</p><p>Wishing everyone a blessed and wonderful New Year!</p><p>With Love and Best Wishes,<br><b>Ayush Kumar Routray</b></p></div>
+</section>
+
+<section id="wishayush" class="reveal">
+<h2>YOUR WISHES MAKE MY NEW YEAR SPECIAL ❤️</h2>
+<p>Have a beautiful New Year wish for me? Send your love and blessings directly!</p>
+<form id="wf" class="glass wishbox" novalidate>
+<h3>💬 Wish Ayush a Happy New Year 2027!</h3>
+<p>Your wishes, blessings and kind words will make my New Year even more special.</p>
+<input id="vn" aria-label="Your name (required)" placeholder="Your Name *" maxlength="60" required>
+<textarea id="vw" rows="4" aria-label="Your New Year wish for Ayush (required)" placeholder="Your New Year Wish for Ayush *" maxlength="600" required></textarea>
+<select id="vt" aria-label="Greeting type"><option>Happy New Year</option><option>Best Wishes</option><option>Blessings</option><option>Special Message</option><option>Custom Wish</option></select>
+<p id="err" role="alert"></p>
+<button class="wa">SEND YOUR WISH TO AYUSH ❤️</button><br>
+<button type="button" id="chat">OPEN WHATSAPP CHAT</button>
+<p>WhatsApp opens with your message ready. Press Send there to deliver it.</p>
+</form>
+</section>
+
+<section class="reveal">
+<h2>MAKE A WISH FOR 2027</h2>
+<textarea id="wish" rows="3" aria-label="Your wish" placeholder="Write your wish" maxlength="200"></textarea><br>
+<button class="gold" id="make">Make My Wish</button>
+<p id="said" role="status"></p>
+<ul id="list" style="list-style:none"></ul>
+</section>
+
+<section id="wishes" class="reveal"><h2>New Year Wishes</h2><div id="cards" class="grid"></div></section>
+<section id="gallery" class="reveal"><h2>Gallery</h2><div id="gal" class="grid"></div></section>
+
+<section id="surprise" class="reveal">
+<h2>Magical Surprise</h2>
+<div id="gift" aria-hidden="true"><span></span><span></span></div>
+<button class="gold" id="open">UNLOCK YOUR SURPRISE</button>
+<p id="quote" role="status"></p>
+</section>
+
+<footer>
+<h2>Happy New Year 2027</h2>
+<p class="or" lang="or">ଜୟ ଜଗନ୍ନାଥ 🙏 | ଜୟ ମା କାଳୀ 🙏</p>
+<p>Welcome 2027 – A Year of New Dreams, New Hopes and Divine Blessings!</p>
+<p>May Maa Kali Protect Us and Mahaprabhu Jagannath Guide Us Always.</p>
+<p>May Divine Blessings Always Guide Your Journey.</p>
+<p>Happy New Year 2027 – With Love, Ayush Kumar Routray ❤️</p>
+<div id="social"></div>
+<a class="btn" href="#home">↑ Back to top</a>
+</footer>
+<dialog id="box" aria-label="Image viewer"><div id="big"></div><p id="cap"></p><form method="dialog"><button>Close</button></form></dialog>
+
+<script>
+// Optional: put your own photos beside index.html and name them here, e.g. 'jagannath.jpg'
+const PHOTOS={jagannath:'',kali:''};
+const $=s=>document.querySelector(s),R=(a,b)=>a+Math.random()*(b-a),pick=a=>a[Math.random()*a.length|0];
+const calm=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const svg=(label,body,bg='none')=>`<svg viewBox="0 0 400 300" role="img" aria-label="${label}" style="background:${bg}">${body}</svg>`;
+const circ=(x,y,r,f)=>`<circle cx="${x}" cy="${y}" r="${r}" fill="${f}"/>`;
+const path=(d,f,s='none',w=0)=>`<path d="${d}" fill="${f}" stroke="${s}" stroke-width="${w}"/>`;
+
+// Jagannath trio in traditional Puri style
+const roundEye=(x,y)=>circ(x,y,23,'#fff')+circ(x,y,19,'#c4161c')+circ(x,y,15,'#fff')+circ(x,y,10,'#000');
+const longEye=(x,y)=>path(`M${x-17} ${y}q17-20 34 0q-17 18-34 0`,'#fff','#111',3)+circ(x,y,6,'#000');
+const figure=(x,y,w,skin,eyes)=>path(`M${x-w} 270V${y}q${w}-55 ${w*2} 0V270Z`,skin,'#f6c453',4)
++path(`M${x-w-8} ${y-20}Q${x} ${y-115} ${x+w+8} ${y-20}Q${x} ${y-55} ${x-w-8} ${y-20}`,'#f6c453','#c4161c',3)
++eyes+path(`M${x-22} ${y+48}q22 20 44 0`,'none','#d51f26',7)
++path(`M${x-4} ${y-35}h8v40h-8z`,'#ffd34d')
++path(`M${x-w} ${y+75}q${w} 35 ${w*2} 0`,'none','#ff8c1a',12);
+const jag=svg('Lord Jagannath with Balabhadra and Subhadra',
+path('M20 290V120Q200-70 380 120V290','none','#f6c453',5)+
+figure(92,135,48,'#f7f2e8',longEye(72,145)+longEye(112,145))+
+figure(200,170,34,'#f4c430',longEye(182,178)+longEye(218,178))+
+figure(308,135,48,'#141018',roundEye(284,145)+roundEye(332,145))+
+path('M20 270h360v22H20z','#8c1c13','#f6c453',3));
+
+const flower=(x,y)=>[0,72,144,216,288].map(a=>`<ellipse cx="${x}" cy="${y-9}" rx="7" ry="11" fill="#d5102a" transform="rotate(${a} ${x} ${y})"/>`).join('')+circ(x,y,4,'#ffd34d');
+const kali=svg('Symbolic devotional art of Maa Kali: three eyes, crown, trishul and red hibiscus',
+circ(200,140,118,'#8d0f2c55')+circ(200,140,95,'#3b1670')+
+path('M115 100l15-65 35 35 35-60 35 60 35-35 15 65Q200 70 115 100Z','#f6c453','#c4161c',4)+
+longEye(160,148)+longEye(240,148)+path('M200 90q18 25 0 50q-18-25 0-50','#fff','#d5102a',4)+circ(200,115,6,'#000')+
+path('M200 170l-8 22h16','none','#f6c453',3)+path('M170 207q30 22 60 0q-30-10-60 0','#d5102a')+
+path('M50 280V80M25 50q0 40 25 40t25-40M50 35v55','none','#f6c453',7)+
+[0,1,2,3,4,5,6,7,8].map(i=>flower(100+i*27,240+Math.sin(i/8*Math.PI)*35)).join(''));
+
+const art=(k,d,label)=>PHOTOS[k]?`<img src="${PHOTOS[k]}" alt="${label}">`:d;
+$('#jag').innerHTML=art('jagannath',jag,'Lord Jagannath');
+$('#kali').innerHTML=art('kali',kali,'Maa Kali');
+document.querySelectorAll('.deity').forEach((el,n)=>{for(let i=0;i<7;i++){const p=document.createElement('span');p.className='petal';p.setAttribute('aria-hidden','true');p.textContent=n?'🌺':'🌼';p.style.cssText=`left:${i%2?R(1,8):R(88,94)}%;animation-delay:-${R(0,9)}s`;el.append(p)}});
+
+// Gallery
+const dots=(n,c)=>Array.from({length:n},()=>circ(R(0,400)|0,R(0,300)|0,R(.5,2.5).toFixed(1),c)).join('');
+const burst=(x,y,c)=>Array.from({length:18},(_,i)=>{const a=i*.349;return path(`M${x+Math.cos(a)*15} ${y+Math.sin(a)*15}L${x+Math.cos(a)*65} ${y+Math.sin(a)*65}`,'none',c,3)+circ(x+Math.cos(a)*75,y+Math.sin(a)*75,3,c)}).join('');
+const words=(t,y,s)=>`<text x="200" y="${y}" text-anchor="middle" font-size="${s}" font-weight="bold" font-family="serif" fill="#f6c453">${t}</text>`;
+[['New Year fireworks',svg('Fireworks',burst(120,110,'#f6c453')+burst(290,100,'#b77bff')+burst(210,210,'#4db4ff'),'#070522')],
+['Lord Jagannath artwork',art('jagannath',jag,'Lord Jagannath')],
+['Maa Kali artwork',art('kali',kali,'Maa Kali')],
+['Celebration lights',svg('Golden hanging lamps',[50,125,200,275,350].map((x,i)=>path(`M${x} 0v${80+i%2*80}`,'none','#f6c453',2)+circ(x,110+i%2*80,30,'#f6c453')+circ(x-9,100+i%2*80,8,'#fff4c2')).join('')+dots(50,'#ffd34d'),'#3b1670')],
+['Starry night sky',svg('Starry sky with crescent moon',dots(180,'#fff')+circ(310,70,35,'#ffe9a8')+circ(295,60,32,'#0a1c55'),'#0a1c55')],
+['Beautiful 2027',svg('Golden 2027',dots(80,'#f6c453')+words('2027',180,120)+words('Happy New Year',240,30),'#14062e')]
+].forEach(([t,h])=>{const b=document.createElement('button');b.className='gal';b.setAttribute('aria-label','Zoom: '+t);b.innerHTML=h;b.onclick=()=>{$('#big').innerHTML=h;$('#cap').textContent=t;$('#box').showModal()};$('#gal').append(b)});
+
+$('#cards').innerHTML=[['😊','Happiness','May small joys find you every day.'],['🕊️','Peace','May your days be calm and your heart be light.'],['🏆','Success','May your hard work open golden doors.'],['💰','Prosperity','May your efforts grow into abundance.'],['🚀','New Opportunities','May the right chance find you ready.'],['🌿','Good Health','May you stay strong, rested and well all year.'],['🌅','New Beginnings','May every sunrise offer you a fresh start.'],['🏡','Family Happiness','May your home be full of laughter and togetherness.'],['🤝','Friendship and Love','May the people you love stay close to you.'],['🦁','Strength and Courage','May you face every challenge without fear.'],['🪔','Divine Blessings','May Maa Kali and Mahaprabhu Jagannath watch over you.']].map(([i,t,p])=>`<article class="glass card"><i aria-hidden="true">${i}</i><h3>${t}</h3><p>${p}</p></article>`).join('');
+
+// Fireworks engine
+const cv=$('#fx'),c=cv.getContext('2d');let W,H,parts=[],on=true,running=false;
+const size=()=>{W=cv.width=innerWidth;H=cv.height=innerHeight};size();addEventListener('resize',size);
+const sky=Array.from({length:110},()=>[Math.random(),Math.random(),R(.4,1.6),R(0,6)]);
+function fire(x=R(.1,.9)*W,y=R(.1,.5)*H){
+ if(!on)return;const col=pick(['#f6c453','#b77bff','#4db4ff','rainbow']),kind=pick(['circle','random','spiral','star']),n=Math.round((calm?20:70)*$('#power').value);
+ for(let i=0;i<n;i++){const t=i/n*6.283,a=kind=='spiral'?t*3:kind=='random'?R(0,6.28):t,v=kind=='spiral'?1+5*i/n:kind=='star'?2+3*Math.abs(Math.cos(t*2.5)):kind=='circle'?4:R(1,6);parts.push({x,y,vx:Math.cos(a)*v,vy:Math.sin(a)*v,l:1,c:col=='rainbow'?`hsl(${i*360/n},100%,65%)`:col,r:2.3})}
+ run()}
+function confetti(){if(!on||calm)return;for(let i=0;i<90;i++)parts.push({x:R(0,W),y:R(-H/2,0),vx:R(-1,1),vy:R(2,4),l:2,c:`hsl(${R(0,360)},90%,65%)`,r:3,flat:1});run()}
+function draw(t){
+ c.clearRect(0,0,W,H);
+ for(const[x,y,r,p]of sky){c.globalAlpha=calm?.6:.35+.35*Math.sin(t/700+p);c.fillStyle='#fff';c.fillRect(x*W,y*H,r,r)}
+ for(let i=0;i<30&&!calm;i++){c.globalAlpha=.6;c.fillStyle='#f6c453';c.fillRect((i*137+Math.sin(t/1500+i)*30)%W,H-((t/40+i*89)%H),2,2)}
+ parts=parts.filter(p=>p.l>0&&p.y<H+20);
+ for(const p of parts){
+  c.globalAlpha=Math.min(p.l,1);c.strokeStyle=c.fillStyle=p.c;
+  if(p.flat)c.fillRect(p.x,p.y,6,3+2*Math.sin(p.y/9));
+  else{c.lineWidth=p.r;c.beginPath();c.moveTo(p.x,p.y);c.lineTo(p.x-p.vx*4,p.y-p.vy*4);c.stroke();c.lineCap='round';p.vy+=.05;p.vx*=.98}
+  p.x+=p.vx;p.y+=p.vy;p.l-=.012}
+ c.globalAlpha=1}
+function loop(t){draw(t);if(!calm||parts.length)requestAnimationFrame(loop);else running=false}
+function run(){if(!running){running=true;requestAnimationFrame(loop)}}
+run();
+const party=()=>{confetti();for(let i=0;i<8;i++)setTimeout(fire,i*300)};
+addEventListener('click',e=>{if(!e.target.closest('button,a,input,textarea,select,label,dialog,form,#intro'))fire(e.clientX,e.clientY)});
+document.querySelectorAll('[data-act]').forEach(b=>b.onclick=()=>b.dataset.act=='party'?party():fire());
+$('#toggle').onclick=e=>{on=!on;if(!on)parts=[];e.target.textContent='Fireworks: '+(on?'On':'Off');e.target.setAttribute('aria-pressed',on)};
+
+// Countdown: midnight IST
+const target=Date.parse('2027-01-01T00:00:00+05:30');let done=false;
+function tick(){
+ const s=Math.max(0,Math.ceil((target-Date.now())/1000));
+ $('#clock').innerHTML=[['Days',s/86400],['Hours',s/3600%24],['Minutes',s/60%60],['Seconds',s%60]].map(([n,v])=>`<div class="glass"><b>${String(v|0).padStart(2,'0')}</b>${n}</div>`).join('');
+ if(!s&&!done){done=true;$('#ctitle').textContent='WELCOME 2027!';$('#arrived').textContent='🪔 May Mahaprabhu Jagannath and Maa Kali bless you with peace, strength and joy all year.';party()}}
+tick();setInterval(tick,1000);
+
+// Greeting
+const msgs=['wishing you a blessed, successful, peaceful and wonderful New Year 2027!','may 2027 fill your home with health, happiness and prosperity!','may Mahaprabhu Jagannath guide every step you take in 2027!','may Maa Kali give you courage to achieve every dream in 2027!'];
+let greeting='';
+$('#gen').onclick=()=>{const n=$('#name').value.trim();$('#gbox').hidden=false;
+ if(!n){$('#greet').textContent='Please enter your name first.';greeting='';$('#copy').hidden=$('#wa').hidden=true;return}
+ greeting=`Dear ${n}, ${pick(msgs)}`;$('#greet').textContent=greeting;$('#copy').hidden=$('#wa').hidden=false;$('#copy').textContent='Copy Greeting';$('#wa').href='https://wa.me/?text='+encodeURIComponent(greeting);
+ $('#greet').animate([{opacity:0,transform:'scale(.8)'},{opacity:1,transform:'none'}],500)};
+$('#name').onkeydown=e=>{if(e.key=='Enter')$('#gen').click()};
+$('#copy').onclick=async()=>{let ok=false;try{await navigator.clipboard.writeText(greeting);ok=true}catch{const t=document.createElement('textarea');t.value=greeting;document.body.append(t);t.select();ok=document.execCommand('copy');t.remove()}
+ $('#copy').textContent=ok?'Copied':'Select the text to copy'};
+
+// Wishes
+let wishes=[];try{const v=JSON.parse(localStorage.getItem('wishes2027'));if(Array.isArray(v))wishes=v}catch{}
+const show=()=>$('#list').replaceChildren(...wishes.slice(-5).map(w=>Object.assign(document.createElement('li'),{textContent:'✨ '+w})));show();
+$('#make').onclick=()=>{const w=$('#wish').value.trim();if(!w){$('#said').textContent='Write your wish first.';return}
+ wishes.push(w);let saved=true;try{localStorage.setItem('wishes2027',JSON.stringify(wishes))}catch{saved=false}
+ show();$('#wish').value='';$('#said').textContent='May Your Wish Come True in 2027!'+(saved?'':' (This browser could not save it.)');
+ const s=Object.assign(document.createElement('div'),{className:'star',textContent:'🌠'});document.body.append(s);setTimeout(()=>s.remove(),1900);fire()};
+
+// Surprise
+$('#open').onclick=()=>{$('#gift').classList.add('open');const r=$('#gift').getBoundingClientRect();fire(r.x+85,r.y+60);party();
+ $('#quote').textContent=pick(['Small steps every day lead to great journeys.','Courage grows each time you use it.','Your next chapter starts with one brave page.','Keep faith, keep working, keep shining.'])+' 🪔 New Year blessing: may your path be clear, your heart peaceful and your efforts fruitful.'};
+
+// Music: original synthesised drone and bells, or your own file
+let ac,gain,timer,player=new Audio(),own=false,playing=false,step=0;player.loop=true;
+function tone(f,d,v){const o=ac.createOscillator(),g=ac.createGain(),t=ac.currentTime;o.frequency.value=f;g.gain.setValueAtTime(.001,t);g.gain.exponentialRampToValueAtTime(v,t+.05);g.gain.exponentialRampToValueAtTime(.001,t+d);o.connect(g).connect(gain);o.start();o.stop(t+d)}
+function beat(){tone([196,261.6,261.6,130.8][step%4],3,.25);if(step%2==0)tone(pick([523,587,659,784,880]),1.8,.12);step++}
+function setMusic(p){playing=p;clearInterval(timer);player.pause();
+ if(p){if(own)player.play().catch(()=>setMusic(false));else{ac=ac||new AudioContext();if(!gain){gain=ac.createGain();gain.connect(ac.destination)}gain.gain.value=$('#vol').value;ac.resume();beat();timer=setInterval(beat,900)}}
+ else if(ac)ac.suspend();
+ player.volume=$('#vol').value;$('#play').innerHTML=`<span id="note">🎵</span> ${p?'Pause':'Play'} music`;
+ if(p&&!calm)$('#note').animate([{display:'inline-block',transform:'rotate(-20deg)'},{display:'inline-block',transform:'rotate(20deg)'}],{duration:600,iterations:Infinity,direction:'alternate'})}
+$('#play').onclick=()=>setMusic(!playing);
+$('#vol').oninput=e=>{player.volume=e.target.value;if(gain)gain.gain.value=e.target.value};
+$('#song').onchange=e=>{const f=e.target.files[0];if(f){setMusic(false);player.src=URL.createObjectURL(f);own=true;setMusic(true)}};
+
+// Navigation, reveal, social
+const menu=v=>{$('#menu').classList.toggle('open',v);$('#burger').setAttribute('aria-expanded',v)};
+$('#burger').onclick=()=>menu(!$('#menu').classList.contains('open'));
+$('#menu').onclick=()=>menu(false);
+addEventListener('keydown',e=>{if(e.key=='Escape')menu(false)});
+const seen=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)e.target.classList.add('in')}));
+document.querySelectorAll('.reveal').forEach(el=>seen.observe(el));
+const active=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)document.querySelectorAll('#menu a').forEach(a=>a.classList.toggle('on',a.hash=='#'+e.target.id))}),{rootMargin:'-45% 0px -50%'});
+document.querySelectorAll('section[id]').forEach(el=>active.observe(el));
+const text=encodeURIComponent('Happy New Year 2027! – With Love, Ayush Kumar Routray');
+$('#social').innerHTML=[['WhatsApp','https://wa.me/?text='],['X','https://twitter.com/intent/tweet?text='],['Telegram','https://t.me/share/url?url=%20&text=']].map(([n,u])=>`<a class="btn" target="_blank" rel="noopener" href="${u+text}">💬 Share on ${n}</a>`).join('');
+
+// WhatsApp wishes
+const openWA=m=>{const u='https://wa.me/918984567679?text='+encodeURIComponent(m),w=window.open(u,'_blank');if(w)w.opener=null;else location.href=u};
+$('#wf').onsubmit=e=>{e.preventDefault();const n=$('#vn').value.trim(),w=$('#vw').value.trim();
+ if(!n||!w){$('#err').textContent=!n?'Please enter your name.':'Please write your wish.';$(!n?'#vn':'#vw').focus();return}
+ $('#err').textContent='';for(let i=0;i<14;i++){const h=document.createElement('span');h.textContent=i%2?'❤️':'✨';h.style.cssText=`position:fixed;left:${R(10,90)}%;top:90%;z-index:25;pointer-events:none`;document.body.append(h);h.animate([{},{transform:`translateY(-${R(40,80)}vh)`,opacity:0}],1800).onfinish=()=>h.remove()}
+ openWA(`🎉 HAPPY NEW YEAR 2027 🎉\n\nHello Ayush Kumar Routray! ❤️\n\nMy Name: ${n}\nGreeting: ${$('#vt').value}\n\nMy New Year Wish for You:\n\n${w}\n\nMay Maa Kali and Mahaprabhu Jagannath bless you with happiness, good health, success and prosperity.\n\nWishing you a wonderful and blessed 2027!\n\nWith Best Wishes ❤️`)};
+$('#chat').onclick=()=>openWA('Happy New Year 2027, Ayush Kumar Routray! ❤️ May Maa Kali and Mahaprabhu Jagannath bless you with happiness, peace, success and prosperity. 🎉🙏');
+
+// 3D tilt, lighting, magnetic buttons, parallax, cursor trail
+const hero=$('#home');
+addEventListener('pointermove',e=>{if(calm||e.pointerType!='mouse')return;
+ hero.querySelectorAll('h1,.year').forEach((el,i)=>el.style.translate=`${(e.clientX/W-.5)*(i+1)*18}px ${(e.clientY/H-.5)*(i+1)*12}px`);
+ if(on&&Math.random()<.4){parts.push({x:e.clientX,y:e.clientY,vx:R(-.6,.6),vy:R(-.6,.6),l:.4,c:'#f6c453',r:3});run()}});
+addEventListener('scroll',()=>{if(!calm)hero.querySelector('p').style.translate=`0 ${Math.min(scrollY*.15,60)}px`},{passive:true});
+document.querySelectorAll('.card,.deity,.wishbox,.gal').forEach(el=>{const form=el.matches('.wishbox');
+ el.onpointermove=e=>{if(calm||e.pointerType!='mouse')return;const r=el.getBoundingClientRect(),x=(e.clientX-r.left)/r.width,y=(e.clientY-r.top)/r.height,k=form?3:10;el.style.setProperty('--mx',x*100+'%');el.style.setProperty('--my',y*100+'%');el.style.transform=`perspective(800px) rotateX(${(.5-y)*k}deg) rotateY(${(x-.5)*k}deg)`};
+ el.onpointerleave=()=>el.style.transform=''});
+document.querySelectorAll('button').forEach(b=>{b.onpointermove=e=>{if(calm||b.matches('.gal'))return;const r=b.getBoundingClientRect();b.style.translate=`${(e.clientX-r.x-r.width/2)*.15}px ${(e.clientY-r.y-r.height/2)*.25}px`};b.onpointerleave=()=>b.style.translate=''});
+
+// Hold to keep launching
+let hold;const stop=()=>clearInterval(hold);
+addEventListener('pointerdown',e=>{stop();if(!e.target.closest('button,a,input,textarea,select,label,dialog,form,#intro'))hold=setInterval(()=>fire(e.clientX,e.clientY),350)});
+['pointerup','pointercancel','blur'].forEach(n=>addEventListener(n,stop));
+
+// Character reveal, visualiser, wish flash
+const h=$('#home h1');let k=0;h.setAttribute('aria-label',h.textContent);h.innerHTML=h.textContent.split(' ').map(w=>`<span aria-hidden="true" style="display:inline-block">${[...w].map(x=>`<span class="ch" style="animation-delay:${k++*.07}s">${x}</span>`).join('')}</span>`).join(' ');
+new MutationObserver(()=>$('#eq').classList.toggle('on',playing)).observe($('#play'),{childList:true});
+$('#make').addEventListener('click',()=>{if($('#said').textContent.startsWith('May')){$('#flash').animate([{opacity:1},{opacity:0}],900);const r=$('#said').getBoundingClientRect();fire(W/2,r.top);fire(W/3,r.top)}});
+
+// Cinematic intro
+const intro=$('#intro'),ic=$('#ic'),g=ic.getContext('2d');let ended=false;
+function finish(){if(ended)return;ended=true;cv.style.zIndex='';intro.remove();party()}
+$('#skip').onclick=e=>{e.stopPropagation();finish()};
+if(calm){ended=true;intro.remove()}else{
+ const w=ic.width=innerWidth,ht=ic.height=innerHeight;
+ g.font=`900 ${Math.min(w*.24,240)}px serif`;g.textAlign='center';g.textBaseline='middle';g.fillText('2027',w/2,ht/2);
+ const d=g.getImageData(0,0,w,ht).data,all=[];for(let y=0;y<ht;y+=4)for(let x=0;x<w;x+=4)if(d[(y*w+x)*4+3]>128)all.push([x,y]);
+ const dust=Array.from({length:Math.min(2200,all.length)},(_,i)=>{const[x,y]=all[i*all.length/Math.min(2200,all.length)|0];return{x,y,sx:R(0,w),sy:R(0,ht),a:R(0,6.28),v:R(.2,1)}});
+ let t0;const step=t=>{if(ended)return;t0??=t;const s=(t-t0)/1000;g.clearRect(0,0,w,ht);g.fillStyle='#f6c453';
+  if(s<.8)g.fillRect(w/2,ht/2,4,4);
+  else{const q=Math.min((s-.8)/2,1),ease=q*q*(3-2*q),boom=Math.max(s-3.3,0);for(const p of dust){const out=boom*p.v*500;g.fillRect(p.sx+(p.x-p.sx)*ease+Math.cos(p.a)*out,p.sy+(p.y-p.sy)*ease+Math.sin(p.a)*out,2.5,2.5)}}
+  if(s>3.3){g.shadowColor='#f6c453';g.shadowBlur=30;g.fillText('2027',w/2,ht/2);g.shadowBlur=0;if(cv.style.zIndex!='51'){cv.style.zIndex=51;for(let i=0;i<4;i++)fire()}}
+  if(s>3.6)intro.querySelector('h2').style.opacity=1;
+  s<5.2?requestAnimationFrame(step):finish()};
+ requestAnimationFrame(step)}
+</script>
+</body>
+</html>
